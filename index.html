@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpressHub — Everything You Need in One Place</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#FF6B2C',
+              orangeLight: '#FF8C55',
+              navy: '#060D1F',
+              navyMid: '#0D1830',
+              navyCard: '#111D35',
+              navyBorder: '#1E2E4A',
+              slate: '#94A3B8',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Manrope', sans-serif; }
+    h1, h2, .font-display { font-family: 'Syne', sans-serif; }
+
+    /* Noise overlay on hero */
+    .hero-noise::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Gradient mesh background */
+    .mesh-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 20%, rgba(255,107,44,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 80%, rgba(255,107,44,0.07) 0%, transparent 50%),
+        #060D1F;
+    }
+
+    /* Card hover glow */
+    .cat-card:hover {
+      box-shadow: 0 0 0 1px rgba(255,107,44,0.4), 0 20px 40px rgba(255,107,44,0.1);
+      transform: translateY(-4px);
+    }
+    .cat-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* CTA button pulse ring */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,107,44,0.45); }
+    .btn-primary { transition: all 0.25s ease; }
+
+    .btn-ghost:hover { background: rgba(255,107,44,0.1); border-color: rgba(255,107,44,0.6); }
+    .btn-ghost { transition: all 0.25s ease; }
+
+    /* Section fade-in */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    /* Diagonal divider */
+    .clip-diagonal { clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 96%); }
+
+    /* Testimonial card */
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .testi-card { transition: all 0.3s ease; }
+
+    /* Input focus */
+    .form-input:focus { outline: none; border-color: #FF6B2C; box-shadow: 0 0 0 3px rgba(255,107,44,0.15); }
+
+    /* Trust bar scroll */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track { animation: marquee 18s linear infinite; display: flex; width: max-content; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Countdown */
+    .countdown-box {
+      background: rgba(255,107,44,0.1);
+      border: 1px solid rgba(255,107,44,0.3);
+      border-radius: 8px;
+      padding: 10px 18px;
+      text-align: center;
+      min-width: 60px;
+    }
+
+    /* Star */
+    .star { color: #FBBF24; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #060D1F; }
+    ::-webkit-scrollbar-thumb { background: #FF6B2C; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-brand-navy text-white antialiased">
+
+<!-- ─── NAVBAR ─────────────────────────────────────────── -->
+<nav class="fixed top-0 left-0 right-0 z-50 border-b border-brand-navyBorder" style="background: rgba(6,13,31,0.92); backdrop-filter: blur(20px);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <a href="#" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-brand-orange flex items-center justify-center text-white font-display font-bold text-sm">EH</div>
+      <span class="font-display font-bold text-lg tracking-tight">Express<span class="text-brand-orange">Hub</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-brand-slate font-medium">
+      <a href="#categories" class="hover:text-white transition-colors">Categories</a>
+      <a href="#why-us" class="hover:text-white transition-colors">Why Us</a>
+      <a href="#testimonials" class="hover:text-white transition-colors">Reviews</a>
+      <a href="#lead-form" class="hover:text-white transition-colors">Deals</a>
+    </div>
+    <a href="#lead-form" class="btn-primary bg-brand-orange text-white text-sm font-semibold px-5 py-2 rounded-lg">
+      Get Discounts
+    </a>
+  </div>
+</nav>
+
+
+<!-- ─── HERO SECTION ──────────────────────────────────── -->
+<section class="relative mesh-bg hero-noise pt-28 pb-24 md:pt-36 md:pb-32 overflow-hidden">
+  <!-- Decorative circles -->
+  <div class="absolute top-16 right-0 w-96 h-96 rounded-full opacity-5 bg-brand-orange blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-5 bg-brand-orange blur-3xl pointer-events-none"></div>
+
+  <!-- Floating badges -->
+  <div class="hidden lg:block absolute top-36 right-24 bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-4 shadow-2xl animate-float">
+    <div class="text-xs text-brand-slate mb-1">Orders today</div>
+    <div class="font-display font-bold text-2xl">2,847 <span class="text-brand-orange text-base">↑12%</span></div>
+  </div>
+  <div class="hidden lg:block absolute bottom-28 right-16 bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-4 shadow-2xl animate-float" style="animation-delay:2s">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center text-xs font-bold">★</div>
+      <div>
+        <div class="font-bold text-sm">4.9/5 Rating</div>
+        <div class="text-xs text-brand-slate">12,400+ reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl fade-up">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 bg-brand-navyCard border border-brand-navyBorder rounded-full px-4 py-1.5 text-xs font-medium text-brand-slate mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse-slow inline-block"></span>
+        Free delivery on orders over ₦10,000
+      </div>
+
+      <h1 class="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl leading-[1.05] tracking-tight mb-6 fade-up delay-1">
+        Everything You<br />
+        <span class="text-brand-orange">Need</span> in One<br />
+        Place.
+      </h1>
+
+      <p class="text-brand-slate text-lg md:text-xl leading-relaxed max-w-xl mb-10 fade-up delay-2">
+        Shop thousands of products — fitness, fashion, electronics, beauty, home & more. Lightning-fast delivery, unbeatable prices, and a store you can actually trust.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 fade-up delay-3">
+        <a href="#categories" class="btn-primary bg-brand-orange text-white font-bold text-base px-8 py-4 rounded-xl text-center">
+          Shop Now →
+        </a>
+        <a href="#lead-form" class="btn-ghost border border-brand-navyBorder text-white font-semibold text-base px-8 py-4 rounded-xl text-center">
+          Get Discounts 🎁
+        </a>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="flex flex-wrap gap-8 mt-12 fade-up delay-4">
+        <div>
+          <div class="font-display font-bold text-2xl">50K+</div>
+          <div class="text-brand-slate text-sm">Happy Customers</div>
+        </div>
+        <div class="w-px bg-brand-navyBorder self-stretch hidden sm:block"></div>
+        <div>
+          <div class="font-display font-bold text-2xl">15+</div>
+          <div class="text-brand-slate text-sm">Product Categories</div>
+        </div>
+        <div class="w-px bg-brand-navyBorder self-stretch hidden sm:block"></div>
+        <div>
+          <div class="font-display font-bold text-2xl">24h</div>
+          <div class="text-brand-slate text-sm">Fast Delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── TRUST BAR ──────────────────────────────────────── -->
+<div class="bg-brand-navyMid border-y border-brand-navyBorder py-4 overflow-hidden">
+  <div class="marquee-track gap-12 items-center">
+    <!-- Items duplicated for seamless loop -->
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">⚡ Fast Delivery</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">🔒 Secure Payments</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">✅ Quality Guaranteed</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">💬 24/7 Support</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">💰 Affordable Prices</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">🚚 Free Returns</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">⚡ Fast Delivery</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">🔒 Secure Payments</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">✅ Quality Guaranteed</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">💬 24/7 Support</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">💰 Affordable Prices</span>
+    <span class="text-brand-orange">•</span>
+    <span class="flex items-center gap-2 text-sm font-medium text-white whitespace-nowrap px-4">🚚 Free Returns</span>
+    <span class="text-brand-orange">•</span>
+  </div>
+</div>
+
+
+<!-- ─── PRODUCT CATEGORIES ──────────────────────────────── -->
+<section id="categories" class="py-24 bg-brand-navy">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14">
+      <div class="inline-flex items-center gap-2 text-brand-orange text-sm font-semibold tracking-widest uppercase mb-3">Browse Categories</div>
+      <h2 class="font-display font-bold text-4xl md:text-5xl">Shop by Category</h2>
+      <p class="text-brand-slate mt-4 max-w-xl mx-auto">From fitness gear to baby essentials — find everything under one roof, with prices that make sense.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+
+      <!-- Card template: icon + title + desc + hover -->
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🏋️</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Fitness</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Weights, bands & workout gear</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🍳</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Kitchen</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Utensils, cookware & appliances</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">📱</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Electronics</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Gadgets, devices & tech essentials</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">👗</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Fashion</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Trendy clothing & accessories</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">💄</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Beauty</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Skincare, makeup & grooming</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🏠</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Home</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Decor, bedding & storage</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🔧</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Tools</div>
+        <div class="text-xs text-brand-slate leading-relaxed">DIY tools & hardware</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🍼</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Baby</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Safe & gentle baby products</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🐾</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Pet Supplies</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Food, toys & pet accessories</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🔌</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Mobile Accessories</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Cases, chargers & earphones</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">✈️</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Travel</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Luggage, bags & travel gear</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">💊</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Health</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Wellness, fitness & health items</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🖊️</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Office</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Stationery & office essentials</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🧹</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Cleaning</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Mops, sprays & cleaning kits</div>
+      </div>
+
+      <div class="cat-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-5 cursor-pointer group">
+        <div class="text-3xl mb-3">🚗</div>
+        <div class="font-bold text-sm mb-1 group-hover:text-brand-orange transition-colors">Car Accessories</div>
+        <div class="text-xs text-brand-slate leading-relaxed">Organizers, mats & car gear</div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="#lead-form" class="btn-primary inline-block bg-brand-orange text-white font-bold px-10 py-4 rounded-xl text-sm">
+        Explore All Products →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── WHY CHOOSE US ─────────────────────────────────── -->
+<section id="why-us" class="py-24 clip-diagonal" style="background: linear-gradient(135deg, #0D1830 0%, #111D35 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left: headline -->
+      <div>
+        <div class="inline-flex items-center gap-2 text-brand-orange text-sm font-semibold tracking-widest uppercase mb-4">Why ExpressHub</div>
+        <h2 class="font-display font-bold text-4xl md:text-5xl leading-tight mb-6">
+          The Smarter Way<br />to <span class="text-brand-orange">Shop Online</span>
+        </h2>
+        <p class="text-brand-slate text-lg leading-relaxed mb-8">
+          We built ExpressHub to be the only store you'll ever need. Real quality, real prices, real speed — no compromises.
+        </p>
+        <a href="#lead-form" class="btn-primary inline-block bg-brand-orange text-white font-bold px-8 py-4 rounded-xl">
+          Join Thousands of Happy Shoppers
+        </a>
+      </div>
+
+      <!-- Right: feature grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+        <div class="bg-brand-navy border border-brand-navyBorder rounded-2xl p-6">
+          <div class="text-2xl mb-3">🛍️</div>
+          <div class="font-bold mb-2">Wide Product Variety</div>
+          <div class="text-brand-slate text-sm leading-relaxed">15+ categories with thousands of SKUs updated weekly.</div>
+        </div>
+
+        <div class="bg-brand-navy border border-brand-navyBorder rounded-2xl p-6">
+          <div class="text-2xl mb-3">💸</div>
+          <div class="font-bold mb-2">Affordable Pricing</div>
+          <div class="text-brand-slate text-sm leading-relaxed">Competitive prices that beat the market — every single day.</div>
+        </div>
+
+        <div class="bg-brand-navy border border-brand-navyBorder rounded-2xl p-6">
+          <div class="text-2xl mb-3">⚡</div>
+          <div class="font-bold mb-2">Fast Delivery</div>
+          <div class="text-brand-slate text-sm leading-relaxed">Same-day and next-day options available in major cities.</div>
+        </div>
+
+        <div class="bg-brand-navy border border-brand-navyBorder rounded-2xl p-6">
+          <div class="text-2xl mb-3">🏅</div>
+          <div class="font-bold mb-2">Trusted Quality</div>
+          <div class="text-brand-slate text-sm leading-relaxed">Every product vetted and verified before it reaches you.</div>
+        </div>
+
+        <div class="bg-brand-navy border border-brand-navyBorder rounded-2xl p-6">
+          <div class="text-2xl mb-3">📲</div>
+          <div class="font-bold mb-2">Easy Ordering</div>
+          <div class="text-brand-slate text-sm leading-relaxed">Order in under 60 seconds. No friction, no stress.</div>
+        </div>
+
+        <div class="bg-brand-navy border border-brand-navyBorder rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-16 h-16 bg-brand-orange opacity-10 rounded-bl-3xl"></div>
+          <div class="text-2xl mb-3">❤️</div>
+          <div class="font-bold mb-2">Customer First</div>
+          <div class="text-brand-slate text-sm leading-relaxed">24/7 support and hassle-free returns, always.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── TESTIMONIALS ───────────────────────────────────── -->
+<section id="testimonials" class="py-24 bg-brand-navy">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14">
+      <div class="inline-flex items-center gap-2 text-brand-orange text-sm font-semibold tracking-widest uppercase mb-3">Real Reviews</div>
+      <h2 class="font-display font-bold text-4xl md:text-5xl">What Customers Say</h2>
+      <div class="flex items-center justify-center gap-1 mt-4">
+        <span class="star text-xl">★★★★★</span>
+        <span class="text-brand-slate text-sm ml-2">4.9 average from 12,400+ reviews</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Testimonial 1 -->
+      <div class="testi-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-7">
+        <div class="flex items-center gap-1 mb-4">
+          <span class="star">★★★★★</span>
+        </div>
+        <p class="text-white leading-relaxed mb-6 text-sm">"Fast delivery and great quality! I ordered fitness equipment on Monday and it was at my door by Tuesday. Everything was exactly as described — no surprises. Will definitely be ordering again."</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-brand-navyBorder">
+          <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center font-bold text-sm">SA</div>
+          <div>
+            <div class="font-semibold text-sm">Sarah A.</div>
+            <div class="text-brand-slate text-xs">Verified Buyer • Lagos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 (featured) -->
+      <div class="testi-card bg-brand-orange rounded-2xl p-7 relative">
+        <div class="absolute top-4 right-4 text-4xl opacity-20 font-display font-bold">"</div>
+        <div class="flex items-center gap-1 mb-4">
+          <span style="color:#fff">★★★★★</span>
+        </div>
+        <p class="text-white leading-relaxed mb-6 text-sm">"Everything I needed in one place. I bought kitchen tools, mobile accessories, and baby products all from one cart. The prices are unreal for the quality you get. ExpressHub is my go-to store now."</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-orange-400">
+          <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center font-bold text-sm text-brand-orange">DK</div>
+          <div>
+            <div class="font-semibold text-sm">David K.</div>
+            <div class="text-orange-100 text-xs">Verified Buyer • Abuja</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testi-card bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-7">
+        <div class="flex items-center gap-1 mb-4">
+          <span class="star">★★★★★</span>
+        </div>
+        <p class="text-white leading-relaxed mb-6 text-sm">"Very affordable and reliable store. I've been shopping here for 6 months and I've never had a bad experience. Customer support is always responsive and my orders always arrive on time."</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-brand-navyBorder">
+          <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center font-bold text-sm">AT</div>
+          <div>
+            <div class="font-semibold text-sm">Amina T.</div>
+            <div class="text-brand-slate text-xs">Verified Buyer • Port Harcourt</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── URGENCY SECTION ───────────────────────────────── -->
+<section class="py-16 relative overflow-hidden" style="background: linear-gradient(135deg, #FF6B2C 0%, #FF8C55 100%);">
+  <!-- Pattern overlay -->
+  <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
+
+  <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+    <div class="inline-flex items-center gap-2 bg-white bg-opacity-20 rounded-full px-4 py-1.5 text-white text-sm font-semibold mb-5">
+      🔥 Flash Sale Live Now
+    </div>
+    <h2 class="font-display font-extrabold text-4xl md:text-5xl text-white mb-4">Limited Time Offers Available</h2>
+    <p class="text-orange-100 text-lg mb-8">Exclusive discounts across all categories. Don't miss out — these deals won't last.</p>
+
+    <!-- Countdown -->
+    <div class="flex items-center justify-center gap-4 mb-10">
+      <div class="countdown-box">
+        <div id="hours" class="font-display font-bold text-2xl text-white">08</div>
+        <div class="text-orange-200 text-xs mt-1">HRS</div>
+      </div>
+      <div class="font-bold text-white text-2xl">:</div>
+      <div class="countdown-box">
+        <div id="minutes" class="font-display font-bold text-2xl text-white">47</div>
+        <div class="text-orange-200 text-xs mt-1">MIN</div>
+      </div>
+      <div class="font-bold text-white text-2xl">:</div>
+      <div class="countdown-box">
+        <div id="seconds" class="font-display font-bold text-2xl text-white">32</div>
+        <div class="text-orange-200 text-xs mt-1">SEC</div>
+      </div>
+    </div>
+
+    <a href="#lead-form" class="inline-block bg-white text-brand-orange font-bold text-lg px-12 py-4 rounded-xl hover:bg-orange-50 transition-colors shadow-xl">
+      Join Now — Claim Your Deal
+    </a>
+  </div>
+</section>
+
+
+<!-- ─── LEAD CAPTURE FORM ──────────────────────────────── -->
+<section id="lead-form" class="py-24 bg-brand-navyMid">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6">
+
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 text-brand-orange text-sm font-semibold tracking-widest uppercase mb-3">VIP Access</div>
+      <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">Join Our VIP List</h2>
+      <p class="text-brand-slate text-lg">Join our VIP list for <span class="text-white font-semibold">exclusive discounts</span> before everyone else. No spam — only deals.</p>
+    </div>
+
+    <div class="bg-brand-navyCard border border-brand-navyBorder rounded-3xl p-8 md:p-10">
+      <div class="space-y-5">
+
+        <!-- Full Name -->
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-brand-slate">Full Name</label>
+          <input
+            type="text"
+            placeholder="e.g. Sarah Adeyemi"
+            class="form-input w-full bg-brand-navy border border-brand-navyBorder rounded-xl px-4 py-3.5 text-white placeholder-brand-slate text-sm focus:border-brand-orange transition-colors"
+          />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-brand-slate">Email Address</label>
+          <input
+            type="email"
+            placeholder="you@example.com"
+            class="form-input w-full bg-brand-navy border border-brand-navyBorder rounded-xl px-4 py-3.5 text-white placeholder-brand-slate text-sm focus:border-brand-orange transition-colors"
+          />
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-brand-slate">Phone Number</label>
+          <input
+            type="tel"
+            placeholder="+234 800 000 0000"
+            class="form-input w-full bg-brand-navy border border-brand-navyBorder rounded-xl px-4 py-3.5 text-white placeholder-brand-slate text-sm focus:border-brand-orange transition-colors"
+          />
+        </div>
+
+        <!-- Product Interest -->
+        <div>
+          <label class="block text-sm font-semibold mb-2 text-brand-slate">I'm Most Interested In</label>
+          <select class="form-input w-full bg-brand-navy border border-brand-navyBorder rounded-xl px-4 py-3.5 text-white text-sm focus:border-brand-orange transition-colors appearance-none cursor-pointer">
+            <option value="" disabled selected>Select a category...</option>
+            <option>Fitness Equipment</option>
+            <option>Kitchen & Cooking</option>
+            <option>Electronics & Gadgets</option>
+            <option>Fashion & Clothing</option>
+            <option>Beauty & Skincare</option>
+            <option>Home & Decor</option>
+            <option>Tools & Hardware</option>
+            <option>Baby Products</option>
+            <option>Pet Supplies</option>
+            <option>Mobile Accessories</option>
+            <option>Travel Gear</option>
+            <option>Health & Wellness</option>
+            <option>Office Supplies</option>
+            <option>Cleaning Tools</option>
+            <option>Car Accessories</option>
+            <option>Everything — Surprise Me!</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="button"
+          onclick="this.textContent='✓ You\'re on the list!'; this.classList.add('opacity-80'); this.disabled=true;"
+          class="btn-primary w-full bg-brand-orange text-white font-bold text-base py-4 rounded-xl mt-2"
+        >
+          Get Exclusive Deals 🎁
+        </button>
+
+        <p class="text-center text-brand-slate text-xs">
+          🔒 We respect your privacy. No spam, ever. Unsubscribe anytime.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer class="bg-brand-navy border-t border-brand-navyBorder pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid md:grid-cols-3 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-brand-orange flex items-center justify-center text-white font-display font-bold text-sm">EH</div>
+          <span class="font-display font-bold text-xl">Express<span class="text-brand-orange">Hub</span></span>
+        </div>
+        <p class="text-brand-slate text-sm leading-relaxed max-w-xs">
+          Your one-stop online store for quality products across every category. Fast, affordable, and trusted.
+        </p>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <div class="font-bold mb-4 text-sm tracking-wide uppercase text-brand-slate">Quick Links</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#categories" class="text-brand-slate hover:text-white transition-colors">Browse Categories</a></li>
+          <li><a href="#why-us" class="text-brand-slate hover:text-white transition-colors">Why Choose Us</a></li>
+          <li><a href="#testimonials" class="text-brand-slate hover:text-white transition-colors">Customer Reviews</a></li>
+          <li><a href="#lead-form" class="text-brand-slate hover:text-white transition-colors">Get Exclusive Deals</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Social -->
+      <div>
+        <div class="font-bold mb-4 text-sm tracking-wide uppercase text-brand-slate">Get in Touch</div>
+        <a href="mailto:hello@expresshub.com" class="text-brand-slate hover:text-white text-sm transition-colors block mb-4">
+          📧 hello@expresshub.com
+        </a>
+        <div class="font-bold mb-3 text-sm tracking-wide uppercase text-brand-slate">Follow Us</div>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-lg bg-brand-navyCard border border-brand-navyBorder flex items-center justify-center text-brand-slate hover:text-brand-orange hover:border-brand-orange transition-colors text-sm">f</a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-brand-navyCard border border-brand-navyBorder flex items-center justify-center text-brand-slate hover:text-brand-orange hover:border-brand-orange transition-colors text-sm">tw</a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-brand-navyCard border border-brand-navyBorder flex items-center justify-center text-brand-slate hover:text-brand-orange hover:border-brand-orange transition-colors text-sm">ig</a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-brand-navyCard border border-brand-navyBorder flex items-center justify-center text-brand-slate hover:text-brand-orange hover:border-brand-orange transition-colors text-sm">yt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-brand-navyBorder pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-slate">
+      <span>© 2025 ExpressHub. All rights reserved.</span>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-white transition-colors">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ─── STICKY BOTTOM CTA (mobile) ───────────────────────── -->
+<div class="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-brand-navyBorder" style="background: rgba(6,13,31,0.96); backdrop-filter: blur(16px);">
+  <div class="flex gap-3 p-3">
+    <a href="#categories" class="flex-1 text-center btn-ghost border border-brand-navyBorder text-white font-semibold text-sm py-3 rounded-xl">
+      Shop Now
+    </a>
+    <a href="#lead-form" class="flex-1 text-center btn-primary bg-brand-orange text-white font-bold text-sm py-3 rounded-xl">
+      Get Deals
+    </a>
+  </div>
+</div>
+
+<!-- ─── COUNTDOWN SCRIPT ──────────────────────────────────── -->
+<script>
+  // Countdown timer — counts down from current values
+  let totalSeconds = 8 * 3600 + 47 * 60 + 32;
+
+  function tick() {
+    if (totalSeconds <= 0) { totalSeconds = 24 * 3600; }
+    totalSeconds--;
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('hours').textContent   = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+  }
+  setInterval(tick, 1000);
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

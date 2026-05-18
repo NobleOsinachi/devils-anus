@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ExpressHub — Everything You Need in One Place</title>
+<meta name="description" content="ExpressHub is your one-stop online store for fitness, kitchen, electronics, fashion, beauty, home, and more. Fast delivery. Affordable prices."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .gradient-bg { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%); }
+  .gradient-text { background: linear-gradient(135deg, #6366f1, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card-hover { transition: all .3s ease; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -10px rgba(99,102,241,.25); }
+  .float-anim { animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .pulse-ring { animation: pulseRing 2s cubic-bezier(.455,.03,.515,.955) infinite; }
+  @keyframes pulseRing { 0%{box-shadow:0 0 0 0 rgba(236,72,153,.5)} 100%{box-shadow:0 0 0 20px rgba(236,72,153,0)} }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- NAV -->
+<nav class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl gradient-bg flex items-center justify-center text-white font-black">E</div>
+      <span class="text-xl font-extrabold">Express<span class="gradient-text">Hub</span></span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+      <a href="#categories" class="hover:text-indigo-600">Categories</a>
+      <a href="#why" class="hover:text-indigo-600">Why Us</a>
+      <a href="#reviews" class="hover:text-indigo-600">Reviews</a>
+      <a href="#contact" class="hover:text-indigo-600">Contact</a>
+    </div>
+    <a href="#lead" class="px-5 py-2.5 rounded-full gradient-bg text-white text-sm font-semibold shadow-lg shadow-indigo-300 hover:opacity-90">Shop Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-32 pb-20 px-6 relative overflow-hidden">
+  <div class="absolute -top-20 -right-20 w-96 h-96 bg-pink-200 rounded-full blur-3xl opacity-40"></div>
+  <div class="absolute top-40 -left-20 w-96 h-96 bg-indigo-200 rounded-full blur-3xl opacity-40"></div>
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative">
+    <div>
+      <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold mb-6">🔥 #1 Multi-Niche Online Store</span>
+      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight">
+        Everything You Need <span class="gradient-text">In One Place</span>
+      </h1>
+      <p class="mt-6 text-lg text-slate-600 max-w-xl">From fitness gear and kitchen tools to electronics, beauty, fashion and more — ExpressHub delivers thousands of quality products fast and affordably, right to your door.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#categories" class="px-8 py-4 rounded-full gradient-bg text-white font-semibold shadow-xl shadow-indigo-300 hover:scale-105 transition">Shop Now →</a>
+        <a href="#lead" class="px-8 py-4 rounded-full bg-white border-2 border-slate-200 font-semibold hover:border-indigo-400">Get Discounts</a>
+      </div>
+      <div class="mt-10 flex items-center gap-6 text-sm">
+        <div class="flex -space-x-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 border-2 border-white"></div>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 border-2 border-white"></div>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 border-2 border-white"></div>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-white"></div>
+        </div>
+        <div>
+          <div class="flex text-amber-400">★★★★★</div>
+          <p class="text-slate-600"><b>50,000+</b> happy customers</p>
+        </div>
+      </div>
+    </div>
+    <div class="relative float-anim">
+      <div class="aspect-square rounded-3xl gradient-bg p-8 shadow-2xl">
+        <div class="grid grid-cols-2 gap-4 h-full">
+          <div class="bg-white/90 rounded-2xl p-6 flex flex-col justify-between"><div class="text-4xl">🏋️</div><p class="font-bold text-slate-800">Fitness</p></div>
+          <div class="bg-white/90 rounded-2xl p-6 flex flex-col justify-between"><div class="text-4xl">📱</div><p class="font-bold text-slate-800">Electronics</p></div>
+          <div class="bg-white/90 rounded-2xl p-6 flex flex-col justify-between"><div class="text-4xl">👗</div><p class="font-bold text-slate-800">Fashion</p></div>
+          <div class="bg-white/90 rounded-2xl p-6 flex flex-col justify-between"><div class="text-4xl">🍳</div><p class="font-bold text-slate-800">Kitchen</p></div>
+        </div>
+      </div>
+      <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-2xl">🚚</div>
+        <div><p class="font-bold text-sm">Free Delivery</p><p class="text-xs text-slate-500">On orders $50+</p></div>
+      </div>
+      <div class="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center text-2xl">🎁</div>
+        <div><p class="font-bold text-sm">-50% OFF</p><p class="text-xs text-slate-500">Limited time</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="bg-slate-900 text-white py-6 px-6">
+  <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm font-medium">
+    <span>🚀 Fast Delivery</span><span class="text-slate-600">•</span>
+    <span>🔒 Secure Payments</span><span class="text-slate-600">•</span>
+    <span>✅ Quality Guaranteed</span><span class="text-slate-600">•</span>
+    <span>💬 24/7 Support</span><span class="text-slate-600">•</span>
+    <span>💸 Affordable Prices</span>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-indigo-600 font-semibold">EXPLORE</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold mt-2">Shop By Category</h2>
+      <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Thousands of products across every niche you can imagine — all under one roof.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+      <!-- Cards -->
+      <!-- repeated 15 -->
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🏋️</div>
+        <h3 class="font-bold text-slate-800">Fitness</h3>
+        <p class="text-xs text-slate-500 mt-1">Gear & equipment</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🍳</div>
+        <h3 class="font-bold text-slate-800">Kitchen</h3>
+        <p class="text-xs text-slate-500 mt-1">Utensils & tools</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">📱</div>
+        <h3 class="font-bold text-slate-800">Electronics</h3>
+        <p class="text-xs text-slate-500 mt-1">Gadgets & tech</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">👗</div>
+        <h3 class="font-bold text-slate-800">Fashion</h3>
+        <p class="text-xs text-slate-500 mt-1">Trendy styles</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">💄</div>
+        <h3 class="font-bold text-slate-800">Beauty</h3>
+        <p class="text-xs text-slate-500 mt-1">Skincare & makeup</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🏠</div>
+        <h3 class="font-bold text-slate-800">Home</h3>
+        <p class="text-xs text-slate-500 mt-1">Decor & essentials</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🔧</div>
+        <h3 class="font-bold text-slate-800">Tools</h3>
+        <p class="text-xs text-slate-500 mt-1">Home & DIY</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🍼</div>
+        <h3 class="font-bold text-slate-800">Baby</h3>
+        <p class="text-xs text-slate-500 mt-1">Care & toys</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🐾</div>
+        <h3 class="font-bold text-slate-800">Pets</h3>
+        <p class="text-xs text-slate-500 mt-1">Food & supplies</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🎧</div>
+        <h3 class="font-bold text-slate-800">Mobile Acc.</h3>
+        <p class="text-xs text-slate-500 mt-1">Cases & chargers</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">✈️</div>
+        <h3 class="font-bold text-slate-800">Travel</h3>
+        <p class="text-xs text-slate-500 mt-1">Bags & gear</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">💊</div>
+        <h3 class="font-bold text-slate-800">Health</h3>
+        <p class="text-xs text-slate-500 mt-1">Wellness items</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">💼</div>
+        <h3 class="font-bold text-slate-800">Office</h3>
+        <p class="text-xs text-slate-500 mt-1">Supplies & desk</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🧽</div>
+        <h3 class="font-bold text-slate-800">Cleaning</h3>
+        <p class="text-xs text-slate-500 mt-1">Tools & sprays</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 text-center cursor-pointer">
+        <div class="text-5xl mb-3">🚗</div>
+        <h3 class="font-bold text-slate-800">Car Acc.</h3>
+        <p class="text-xs text-slate-500 mt-1">Auto essentials</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="py-24 px-6 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-indigo-600 font-semibold">WHY EXPRESSHUB</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold mt-2">Built For Smart Shoppers</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-indigo-50 to-white border border-indigo-100">
+        <div class="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center text-2xl mb-4">🌍</div>
+        <h3 class="font-bold text-xl">Wide Product Variety</h3><p class="text-slate-600 mt-2">From fitness to fashion — thousands of products in one store.</p>
+      </div>
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-pink-50 to-white border border-pink-100">
+        <div class="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center text-2xl mb-4">💰</div>
+        <h3 class="font-bold text-xl">Affordable Pricing</h3><p class="text-slate-600 mt-2">Unbeatable deals and discounts every single day.</p>
+      </div>
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-100">
+        <div class="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center text-2xl mb-4">⚡</div>
+        <h3 class="font-bold text-xl">Fast Delivery</h3><p class="text-slate-600 mt-2">Get your orders delivered quickly and reliably.</p>
+      </div>
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-amber-50 to-white border border-amber-100">
+        <div class="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center text-2xl mb-4">🛡️</div>
+        <h3 class="font-bold text-xl">Trusted Quality</h3><p class="text-slate-600 mt-2">Every product passes our strict quality checks.</p>
+      </div>
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-purple-50 to-white border border-purple-100">
+        <div class="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center text-2xl mb-4">🛒</div>
+        <h3 class="font-bold text-xl">Easy Ordering</h3><p class="text-slate-600 mt-2">A smooth checkout experience in just a few clicks.</p>
+      </div>
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-rose-50 to-white border border-rose-100">
+        <div class="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center text-2xl mb-4">😊</div>
+        <h3 class="font-bold text-xl">Customer Focused</h3><p class="text-slate-600 mt-2">Your satisfaction is at the heart of everything we do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="py-24 px-6 bg-slate-50">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <span class="text-indigo-600 font-semibold">REAL CUSTOMERS</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold mt-2">Loved By Thousands</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-8 rounded-3xl shadow-sm">
+        <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+        <p class="text-slate-700">"Fast delivery and great quality! ExpressHub never disappoints."</p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white font-bold">S</div>
+          <div><p class="font-bold">Sarah A.</p><p class="text-xs text-slate-500">Verified Buyer</p></div>
+        </div>
+      </div>
+      <div class="bg-white p-8 rounded-3xl shadow-sm">
+        <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+        <p class="text-slate-700">"Everything I needed in one place. Saved me so much time and money."</p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white font-bold">D</div>
+          <div><p class="font-bold">David K.</p><p class="text-xs text-slate-500">Verified Buyer</p></div>
+        </div>
+      </div>
+      <div class="bg-white p-8 rounded-3xl shadow-sm">
+        <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+        <p class="text-slate-700">"Very affordable and reliable store. Highly recommend to everyone."</p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white font-bold">A</div>
+          <div><p class="font-bold">Amina T.</p><p class="text-xs text-slate-500">Verified Buyer</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section id="lead" class="py-24 px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+    <div class="gradient-bg p-10 text-white flex flex-col justify-center">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold w-fit mb-4">VIP ACCESS</span>
+      <h2 class="text-3xl font-extrabold leading-tight">Join Our VIP List For Exclusive Discounts</h2>
+      <p class="mt-4 text-white/80">Get early access to deals, flash sales, and member-only pricing on top products.</p>
+      <ul class="mt-6 space-y-2 text-sm">
+        <li>✓ Up to 50% off selected items</li>
+        <li>✓ Early access to new arrivals</li>
+        <li>✓ Free delivery codes</li>
+      </ul>
+    </div>
+    <form class="p-10 space-y-4" onsubmit="event.preventDefault(); alert('Thanks! Check your inbox for exclusive deals.');">
+      <h3 class="text-2xl font-extrabold mb-4">Get Exclusive Deals</h3>
+      <input required type="text" placeholder="Full Name" class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none"/>
+      <input required type="email" placeholder="Email Address" class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none"/>
+      <input required type="tel" placeholder="Phone Number" class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none"/>
+      <select required class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-slate-600">
+        <option value="">Product Interest</option>
+        <option>Fitness</option><option>Kitchen</option><option>Electronics</option>
+        <option>Fashion</option><option>Beauty</option><option>Home</option>
+        <option>Baby & Pets</option><option>Travel & Car</option><option>Other</option>
+      </select>
+      <button class="w-full py-4 rounded-xl gradient-bg text-white font-bold shadow-lg shadow-indigo-300 hover:scale-[1.02] transition">Get Exclusive Deals →</button>
+      <p class="text-xs text-slate-400 text-center">No spam. Unsubscribe anytime.</p>
+    </form>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section class="py-20 px-6">
+  <div class="max-w-5xl mx-auto gradient-bg rounded-3xl p-12 text-center text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,.2),transparent)]"></div>
+    <span class="inline-block px-4 py-1.5 rounded-full bg-white/20 text-xs font-bold mb-4 relative">⏰ LIMITED TIME</span>
+    <h2 class="text-4xl md:text-5xl font-extrabold relative">Limited Time Offers Available</h2>
+    <p class="mt-4 text-white/90 max-w-2xl mx-auto relative">Don't miss out — exclusive discounts on bestsellers are live right now. Join thousands of smart shoppers.</p>
+    <a href="#lead" class="inline-block mt-8 px-10 py-4 rounded-full bg-white text-indigo-600 font-bold shadow-2xl hover:scale-105 transition relative pulse-ring">Join Now →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="bg-slate-900 text-slate-300 py-14 px-6">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-9 h-9 rounded-xl gradient-bg flex items-center justify-center text-white font-black">E</div>
+        <span class="text-xl font-extrabold text-white">ExpressHub</span>
+      </div>
+      <p class="text-sm text-slate-400">Your one-stop online store for everything you need — fast, affordable, and reliable.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-3">Contact</h4>
+      <p class="text-sm">📧 hello@expresshub.com</p>
+      <p class="text-sm mt-1">📞 +1 (555) 123-4567</p>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-3">Follow Us</h4>
+      <div class="flex gap-3">
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600">f</a>
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600">𝕏</a>
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600">📷</a>
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600">in</a>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-slate-800 text-center text-sm text-slate-500">
+    © 2026 ExpressHub. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
